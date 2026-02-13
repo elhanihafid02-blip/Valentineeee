@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For merti Fatimazahra ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; 
+        }
+
+        /* Floating Background Hearts */
+        .bg-heart {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.4);
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* INTRO SCREEN */
+        #intro-screen {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            transition: opacity 0.8s ease-out;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        h1.title {
+            color: #d6336c;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .heart-btn {
+            background: #ff4d6d;
+            border: none;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7);
+            animation: pulse 1.5s infinite;
+            transition: transform 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-btn:active { transform: scale(0.9); }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(255, 77, 109, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        /* MAIN CONTENT */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            z-index: 5;
+            width: 90%;
+            max-width: 450px; 
+            padding: 20px 0;
+            height: 100vh;
+            overflow-y: auto; 
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .letter {
+            text-align: left;
+            color: #4a1c28;
+            line-height: 1.6;
+            font-size: 1rem;
+            white-space: pre-wrap; 
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #c92a2a;
+            font-weight: bold;
+        }
+
+        /* PROPOSAL SECTION */
+        .proposal-section {
+            margin-top: 30px;
+            border-top: 2px dashed #ffaec9;
+            padding-top: 20px;
+            position: relative; /* Container for the buttons */
+        }
+
+        .proposal-text {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 100px; /* Space for movement */
+            align-items: flex-start;
+        }
+
+        .yes-btn {
+            background-color: #20c997;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(32, 201, 151, 0.4);
+            z-index: 10;
+        }
+
+        .no-btn {
+            background-color: #fa5252;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(250, 82, 82, 0.4);
+            position: relative; /* Starts normal */
+            transition: 0.1s; /* Fast movement */
+        }
+        
+        /* Success Message */
+        #success-message {
+            display: none;
+            margin-top: 20px;
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 1.5rem;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <div id="intro-screen">
+        <h1 class="title">For merti Fatimazahra ❤️</h1>
+        <button class="heart-btn" onclick="startExperience()">💌</button>
+        <p style="margin-top: 15px; color: #a61e4d;">Click to open</p>
+    </div>
+
+    <div id="main-content">
+        <div class="card">
+            <video id="myVideo" playsinline loop>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+
+            <div class="letter">
+<span class="highlight">Hbibaaaaaa dyaaaaaaliii beeentiiii meeertiii a3az makanmlk 7yaaaaatiiii ❤️</span>
+
+Kanbghiiiiiiik bzaaaaaaaaafff ahbiba dyali.
+
+We9t kaytir w fach kantlo morana kanl9aw rassna dwzna sanawat meaa b3diatna, dabzna fiha, tsal7na fiha, kbrna fiha, fhmna b3diatna fiha... bzaaaf dyal l7awyj w93o f had lwe9t kolo.
+
+Wlkn haja li dima kanhmd 3lihaa rbi w anb9a dima hamdo 3liha hia anak mzl meaya w mzala f jenbi, wakha aditk, wakhaa t3dit elik bzaaf khoussosan moakhran, maan3erfch asat ta kfch nchkrk ela dak sber li sabra elia w dak chi nfssi li sbbto lik.
+
+<span class="highlight">Yarbi tsm7lia mnk.</span>
+
+W choukran bzaaaaaf asat aanak khtariti tb9ay w khtariti ti9i fia mra khraa wakha kna 3ndk ga3 l asbab bach tmchi.
+
+Kanbghik asat bzaaaaaaf w wlah db kandir li fjhdi baach manghltch m3ak w kan7awl ndir aaay haja li atkhlik t7ssi zwin w trj3lik dak chou3or li khas f normal tkoni kaat7ssi bih. La ghflt ela chi hajaat bsaaat rah ma9an9ssdch rah an7aawl w antbdl lma 7ssen meaal we9t inhcaaellah.
+
+Anaa kanbghiiiiiik bzaaaaaf w mabghitch nkhssrk bsbab had l aghlat 7it maystahloch, dakchi li dwzna kbir w khass nwsslo inchaellah l hadaf dyalna w n3awdo hadchi lwlidatna.
+
+Kanbghiiiiiiiiik bzaaaaaaaffff a lah ykhlik lia yaaaarbi achmi3a li 3ndi f had dniaaaaaa kanbghiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiik ❤️
+            </div>
+
+            <div class="proposal-section">
+                <div class="proposal-text">Will you be my Valentine? 🥺</div>
+                
+                <div class="btn-group">
+                    <button class="yes-btn" onclick="sheSaidYes()">YES!</button>
+                    <button class="no-btn" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+                </div>
+
+                <div id="success-message">
+                    YAY! I Knew It! ❤️🥰<br>
+                    (Bssif 3la mek ayyyyyyyyy)
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. Background Hearts
+        function createHearts() {
+            const container = document.getElementById('bg-container');
+            const heartCount = 25; 
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // 2. Intro Transition
+        function startExperience() {
+            const intro = document.getElementById('intro-screen');
+            const content = document.getElementById('main-content');
+            const video = document.getElementById('myVideo');
+
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                content.style.display = 'block';
+                document.body.style.overflow = 'auto'; 
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    video.play();
+                }, 50);
+            }, 800);
+        }
+
+        // 3. The Runaway Button Trick
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const card = document.querySelector('.card');
+            const rect = card.getBoundingClientRect();
+            
+            // Switch to absolute positioning so it can fly anywhere inside the card
+            btn.style.position = 'absolute';
+            
+            // Calculate random position within the card limits
+            const x = Math.random() * (rect.width - 100);
+            const y = Math.random() * (rect.height - 50);
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 4. She Said Yes!
+        function sheSaidYes() {
+            const success = document.getElementById('success-message');
+            const btnGroup = document.querySelector('.btn-group');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Hide buttons and show message
+            btnGroup.style.display = 'none';
+            if(noBtn) noBtn.style.display = 'none'; // Hide the flying button too
+            success.style.display = 'block';
+
+            // Launch more hearts
+            createHearts();
+            alert("I Love You Fatimazahra! ❤️");
+        }
+    </script>
+</body>
+</html>
